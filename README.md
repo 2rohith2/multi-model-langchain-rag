@@ -48,6 +48,8 @@ multi-model-langchain-rag/
 │   │   └── sample.txt
 │   ├── pdf/
 │   │   └── sample.pdf
+│   ├── web/
+│   │   └── urls.txt
 │   ├── audio/
 │   │   └── sample.mp3
 │   └── video/
