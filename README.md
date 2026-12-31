@@ -43,6 +43,60 @@ The extracted content is converted into LangChain Documents, processed into chun
 ```text
 multi-model-langchain-rag/
 │
+├── .specify/
+│   ├── memory/
+│   │   └── constitution.md
+│   │
+│   ├── templates/
+│   │   ├── spec-template.md
+│   │   ├── plan-template.md
+│   │   └── tasks-template.md
+│   │
+│   └── scripts/
+│       └── (Spec Kit generated scripts)
+│
+├── specs/
+│   ├── 001-text-ingestion/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   ├── tasks.md
+│   │   └── research.md
+│   │
+│   ├── 002-pdf-ingestion/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   ├── 003-web-ingestion/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   ├── 004-audio-ingestion/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   ├── 005-video-ingestion/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   ├── 006-document-processing/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   ├── 007-embedding-vectorstore/
+│   │   ├── spec.md
+│   │   ├── plan.md
+│   │   └── tasks.md
+│   │
+│   └── 008-rag-pipeline/
+│       ├── spec.md
+│       ├── plan.md
+│       └── tasks.md
+│
 ├── data/
 │   ├── text/
 │   │   └── sample.txt
