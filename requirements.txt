@@ -1,0 +1,20 @@
+# LangChain
+langchain-community
+langchain-core
+langchain-text-splitters
+
+# Text and PDF
+pymupdf
+
+# Web loading
+beautifulsoup4
+
+# Audio processing
+unstructured
+ffmpeg-python
+
+# Video processing
+opencv-python
+
+# Spec-Driven Development
+specify-cli
