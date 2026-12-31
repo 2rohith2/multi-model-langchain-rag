@@ -131,6 +131,8 @@ multi-model-langchain-rag/
 │
 ├── main.py
 ├── requirements.txt
+├── .env.example
+├── .gitignore
 └── README.md
 ```
 
