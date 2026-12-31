@@ -9,7 +9,7 @@ The extracted content is converted into LangChain Documents, processed into chun
 ## 🚀 Features
 
 - **Text Ingestion:** Load `.txt` files using `TextLoader`.
-- **PDF Ingestion:** Extract PDF content using `PyMuPDFLoader` and `PyPDFLoader`.
+- **PDF Ingestion:** Extract PDF content using `PyMuPDFLoader`.
 - **Web Ingestion:** Extract content from URL using `WebBaseLoader`
 - **Audio Ingestion:** Extract audio content using `UnstructuredAudioLoader`.
 - **Video Processing:** Extract audio and video frames using custom processing.
@@ -23,20 +23,19 @@ The extracted content is converted into LangChain Documents, processed into chun
 
 ## 🛠️ Tech Stack
 
-| Technology               | Purpose                           |
-| ------------------------ | --------------------------------- |
-| Python                   | Programming language              |
-| LangChain Community      | Document loaders and integrations |
-| LangChain Core           | Document abstractions             |
-| PyMuPDF                  | PDF processing                    |
-| PyPDF                    | PDF text extraction               |
-| Unstructured             | Audio and document processing     |
-| FFmpeg                   | Audio/video extraction            |
-| OpenCV                   | Video frame extraction            |
-| LangChain Text Splitters | Document chunking                 |
-| Embedding Models         | Vector generation                 |
-| Vector Database          | Vector storage and retrieval      |
-| LLMs                     | Answer generation                 |
+| Technology               | Purpose                            |
+| ------------------------ | ---------------------------------- |
+| Python                   | Programming language               |
+| LangChain Community      | Document loaders and integrations  |
+| LangChain Core           | Document abstractions              |
+| PyMuPDF                  | PDF processing and text extraction |
+| Unstructured             | Audio and document processing      |
+| FFmpeg                   | Audio/video extraction             |
+| OpenCV                   | Video frame extraction             |
+| LangChain Text Splitters | Document chunking                  |
+| Embedding Models         | Vector generation                  |
+| Vector Database          | Vector storage and retrieval       |
+| LLMs                     | Answer generation                  |
 
 ## 📂 Project Structure
 
@@ -175,7 +174,6 @@ langchain-community
 langchain-core
 langchain-text-splitters
 pymupdf
-pypdf
 unstructured
 ffmpeg-python
 opencv-python
@@ -256,7 +254,6 @@ Video processing is handled separately because there is no single general-purpos
 
 - [ ] Text file loading using TextLoader
 - [ ] PDF loading using PyMuPDFLoader
-- [ ] PDF loading using PyPDFLoader
 - [ ] Website content loading using WebBaseLoader
 - [ ] Audio file loading using UnstructuredAudioLoader
 - [ ] Video processing using FFmpeg and OpenCV
