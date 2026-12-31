@@ -2,7 +2,7 @@
 
 A multi-modal Retrieval-Augmented Generation (RAG) project built using LangChain Community integrations.
 
-This project explores how to ingest, process, and retrieve information from multiple file formats, including text, PDF, audio, and video, using LangChain document loaders.
+This project explores how to ingest, process, and retrieve information from multiple file formats, including text, PDF, Web, audio, and video, using LangChain document loaders.
 
 The extracted content is converted into LangChain Documents, processed into chunks, embedded into vector representations, and stored in a vector database for semantic search and Retrieval-Augmented Generation.
 
