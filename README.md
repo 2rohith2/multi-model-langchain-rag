@@ -157,13 +157,13 @@ Activate the environment:
 **Windows**
 
 ```bash
-venv\Scripts\activate
+mrag-env\Scripts\activate
 ```
 
 **Linux / macOS**
 
 ```bash
-source venv/bin/activate
+source mrag-env/bin/activate
 ```
 
 ### 3. Install dependencies
