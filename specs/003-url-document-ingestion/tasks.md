@@ -18,7 +18,7 @@
 
 **Purpose**: Verify the shared URL-loading dependencies and project structure.
 
-- [ ] T001 Verify `beautifulsoup4` is declared for WebBaseLoader HTML parsing and ensure pytest discovers `tests/` in `pyproject.toml` and `requirements.txt`.
+- [x] T001 Verify `beautifulsoup4` is declared for WebBaseLoader HTML parsing and ensure pytest discovers `tests/` in `pyproject.toml` and `requirements.txt`.
 
 ---
 
@@ -38,12 +38,12 @@ No separate foundational implementation is required. T001 provides the dependenc
 
 ### Tests and Documentation
 
-- [ ] T002 [P] [US1] Add pytest unit tests for strict UTF-8 reading, blank-line filtering, single and multiple HTTP(S) lines, duplicate address processing, and source metadata in `tests/loaders/test_url_loader.py`.
-- [ ] T003 [P] [US1] Document the single `data/web/urls.txt` input, one-link-per-line format, source metadata, and mocked pytest command in `README.md`.
+- [x] T002 [P] [US1] Add pytest unit tests for strict UTF-8 reading, blank-line filtering, single and multiple HTTP(S) lines, duplicate address processing, and source metadata in `tests/loaders/test_url_loader.py`.
+- [x] T003 [P] [US1] Document the single `data/web/urls.txt` input, one-link-per-line format, source metadata, and mocked pytest command in `README.md`.
 
 ### Implementation
 
-- [ ] T004 [US1] Implement `load_url_documents(url_file: Path = Path("data/web/urls.txt")) -> list[Document]` in `src/loaders/url_loader.py`; validate `URL List.path`, strict UTF-8 `URL List.encoding`, ordered `URL List.entries`, and `Web Page Document.metadata.source` from `data-model.md`, and preserve loader-provided metadata.
+- [x] T004 [US1] Implement `load_url_documents(url_file: Path = Path("data/web/urls.txt")) -> list[Document]` in `src/loaders/url_loader.py`; validate `URL List.path`, strict UTF-8 `URL List.encoding`, ordered `URL List.entries`, and `Web Page Document.metadata.source` from `data-model.md`, and preserve loader-provided metadata.
 
 **Checkpoint**: User Story 1 independently loads valid listed URLs with source provenance.
 
@@ -57,11 +57,11 @@ No separate foundational implementation is required. T001 provides the dependenc
 
 ### Tests
 
-- [ ] T005 [US2] Add pytest unit tests for missing files, empty and whitespace-only files, strict UTF-8 failure, malformed lines, failed loader calls, and continuation with later valid URLs in `tests/loaders/test_url_loader.py`.
+- [x] T005 [US2] Add pytest unit tests for missing files, empty and whitespace-only files, strict UTF-8 failure, malformed lines, failed loader calls, and continuation with later valid URLs in `tests/loaders/test_url_loader.py`.
 
 ### Implementation
 
-- [ ] T006 [US2] Extend `load_url_documents` in `src/loaders/url_loader.py` to raise `FileNotFoundError` for a missing file, return an empty list for blank-only files, log and skip malformed addresses, and catch/log per-address `WebBaseLoader` failures; implement `URL List.load outcome` and retain `Web Page Document.page_content` and `Web Page Document.metadata.source` as defined in `data-model.md`.
+- [x] T006 [US2] Extend `load_url_documents` in `src/loaders/url_loader.py` to raise `FileNotFoundError` for a missing file, return an empty list for blank-only files, log and skip malformed addresses, and catch/log per-address `WebBaseLoader` failures; implement `URL List.load outcome` and retain `Web Page Document.page_content` and `Web Page Document.metadata.source` as defined in `data-model.md`.
 
 **Checkpoint**: User Stories 1 and 2 pass their offline pytest cases without affecting text or PDF loaders.
 
@@ -71,7 +71,7 @@ No separate foundational implementation is required. T001 provides the dependenc
 
 **Purpose**: Verify the complete URL loader workflow and existing loader suite remains unaffected.
 
-- [ ] T007 Run `python -m pip install -e ".[test]"`, run `python -m pytest tests/loaders/test_url_loader.py -v`, and run `python -m pytest` to verify existing loader coverage in `specs/003-url-document-ingestion/quickstart.md`.
+- [x] T007 Run `python -m pip install -e ".[test]"`, run `python -m pytest tests/loaders/test_url_loader.py -v`, and run `python -m pytest` to verify existing loader coverage in `specs/003-url-document-ingestion/quickstart.md`.
 
 ## Dependencies and Execution Order
 
