@@ -1,0 +1,34 @@
+import logging
+from pathlib import Path
+
+from loaders import load_text_files
+
+logger = logging.getLogger(__name__)
+TEXT_DIRECTORY = Path("data/text")
+
+
+def main() -> int:
+    """Load text documents and log a concise summary for each source."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
+    try:
+        documents = load_text_files(TEXT_DIRECTORY)
+    except Exception:
+        logger.exception("Text ingestion failed for %s", TEXT_DIRECTORY)
+        return 1
+
+    logger.info(f"Loaded {len(documents)} text document(s).")
+    if not documents:
+        logger.info("No text documents found in %s.", TEXT_DIRECTORY)
+        return 0
+
+    for document in documents:
+        source = document.metadata.get("source", "<unknown>")
+        logger.info("Source: %s", source)
+        logger.info("Preview: %s", document.page_content)
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
