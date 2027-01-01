@@ -1,0 +1,1 @@
+This is an sample text file used for multi-model langchain RAG system
