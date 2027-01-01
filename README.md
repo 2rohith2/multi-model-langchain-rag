@@ -228,6 +228,12 @@ Place `.txt` files directly in `data/text/`. The reusable `load_text_files` func
 
 Run the application from the repository root with `python -m src.main`; it logs the document count, source paths, and previews up to 200 characters for each document.
 
+### PDF Files
+
+Place PDF files directly in `data/pdf/`. The reusable `load_pdf_files` function from `loaders.pdf_loader` (source: `src/loaders/pdf_loader.py`) returns one LangChain `Document` per readable page and preserves `metadata["source"]` and the zero-based `metadata["page"]` value.
+
+Nested folders and non-PDF files are ignored. Validate with `python -m pytest test/loaders/test_pdf_loader.py -v`.
+
 ### Video Processing
 
 Video files require custom processing to extract meaningful content.
