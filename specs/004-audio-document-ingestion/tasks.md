@@ -18,8 +18,8 @@
 
 **Purpose**: Add Faster-Whisper and audio configuration dependencies without changing existing loaders.
 
-- [ ] T001 Update `pyproject.toml` and `requirements.txt` to declare Faster-Whisper as a runtime dependency and keep pytest as the test extra.
-- [ ] T002 [P] Create `src/loaders/audio_config.py` with typed defaults for model name, device, compute type, language, and beam size, plus validation.
+- [x] T001 Update `pyproject.toml` and `requirements.txt` to declare Faster-Whisper as a runtime dependency and keep pytest as the test extra.
+- [x] T002 [P] Create `src/loaders/audio_config.py` with typed defaults for model name, device, compute type, language, and beam size, plus validation.
 
 ---
 
@@ -27,7 +27,7 @@
 
 **Purpose**: Establish the lazy Faster-Whisper factory seam and shared audio validation primitives.
 
-- [ ] T003 Create a lazy Faster-Whisper model factory and supported-extension/size/path validation helpers in `src/loaders/audio_loader.py`; do not modify existing text, PDF, or URL loaders.
+- [x] T003 Create a lazy Faster-Whisper model factory and supported-extension/size/path validation helpers in `src/loaders/audio_loader.py`; do not modify existing text, PDF, or URL loaders.
 
 **Checkpoint**: Configuration and test seams are ready before individual/batch transcription tasks begin.
 
@@ -41,12 +41,12 @@
 
 ### Tests
 
-- [ ] T004 [P] [US1] Add pytest cases for successful transcription, LangChain Document creation, automatic language, explicit language, metadata, and CPU/GPU/compute settings in `tests/test_audio_loader.py`.
+- [x] T004 [P] [US1] Add pytest cases for successful transcription, LangChain Document creation, automatic language, explicit language, metadata, and CPU/GPU/compute settings in `tests/test_audio_loader.py`.
 
 ### Implementation
 
-- [ ] T005 [US1] Implement `load_audio_file(file_path: Path, config: AudioConfig) -> Document` in `src/loaders/audio_loader.py`; construct `Audio Source.path`, `Audio Source.filename`, `Audio Source.file_type`, `Audio Source.file_size`, and `Transcribed Audio Document.metadata.*` fields cited from `data-model.md`.
-- [ ] T006 [US1] Assemble transcript text from mocked Faster-Whisper segments and record `Transcribed Audio Document.metadata.language`, `metadata.transcription_model`, and `metadata.source_type` as defined in `data-model.md`.
+- [x] T005 [US1] Implement `load_audio_file(file_path: Path, config: AudioConfig) -> Document` in `src/loaders/audio_loader.py`; construct `Audio Source.path`, `Audio Source.filename`, `Audio Source.file_type`, `Audio Source.file_size`, and `Transcribed Audio Document.metadata.*` fields cited from `data-model.md`.
+- [x] T006 [US1] Assemble transcript text from mocked Faster-Whisper segments and record `Transcribed Audio Document.metadata.language`, `metadata.transcription_model`, and `metadata.source_type` as defined in `data-model.md`.
 
 **Checkpoint**: US1 independently transcribes one mocked audio file into a standard LangChain document.
 
@@ -60,12 +60,12 @@
 
 ### Tests
 
-- [ ] T007 [P] [US2] Add pytest cases for missing batch directory, unsupported/empty/corrupt/unreadable files, transcription failures, and mixed-batch continuation in `tests/test_audio_loader.py`.
+- [x] T007 [P] [US2] Add pytest cases for missing batch directory, unsupported/empty/corrupt/unreadable files, transcription failures, and mixed-batch continuation in `tests/test_audio_loader.py`.
 
 ### Implementation
 
-- [ ] T008 [US2] Implement `load_audio_files(directory: Path = Path("data/audio"), config: AudioConfig = AudioConfig()) -> list[Document]` in `src/loaders/audio_loader.py`; use direct-child discovery and deterministic filename sorting.
-- [ ] T009 [US2] Isolate unsupported, empty, unreadable/corrupt, model-initialization, and transcription failures in `src/loaders/audio_loader.py`; implement `Audio Source.load outcome` and continue valid siblings as defined in `data-model.md`.
+- [x] T008 [US2] Implement `load_audio_files(directory: Path = Path("data/audio"), config: AudioConfig = AudioConfig()) -> list[Document]` in `src/loaders/audio_loader.py`; use direct-child discovery and deterministic filename sorting.
+- [x] T009 [US2] Isolate unsupported, empty, unreadable/corrupt, model-initialization, and transcription failures in `src/loaders/audio_loader.py`; implement `Audio Source.load outcome` and continue valid siblings as defined in `data-model.md`.
 
 **Checkpoint**: US2 returns valid batch documents and logs source-specific failures without stopping later files.
 
@@ -79,11 +79,11 @@
 
 ### Tests
 
-- [ ] T010 [P] [US3] Add pytest cases for default configuration, custom CPU settings, custom GPU settings, explicit language, and automatic language fallback in `tests/test_audio_loader.py`.
+- [x] T010 [P] [US3] Add pytest cases for default configuration, custom CPU settings, custom GPU settings, explicit language, and automatic language fallback in `tests/test_audio_loader.py`.
 
 ### Implementation
 
-- [ ] T011 [US3] Complete `src/loaders/audio_config.py` validation and pass its fields through the lazy Faster-Whisper model factory and transcription call in `src/loaders/audio_loader.py`.
+- [x] T011 [US3] Complete `src/loaders/audio_config.py` validation and pass its fields through the lazy Faster-Whisper model factory and transcription call in `src/loaders/audio_loader.py`.
 
 **Checkpoint**: US3 proves configuration can change runtime behavior independently of loader implementation.
 
@@ -93,9 +93,9 @@
 
 **Purpose**: Verify documentation, package setup, unit isolation, and compatibility with existing loaders.
 
-- [ ] T012 Update `README.md` and `specs/004-audio-document-ingestion/quickstart.md` with supported formats, Faster-Whisper configuration, metadata, and the offline pytest command.
-- [ ] T013 Export public audio configuration and loader APIs from `src/loaders/__init__.py` without removing existing text/PDF/URL exports.
-- [ ] T014 Run `python -m pip install -e ".[test]"`, run `python -m pytest tests/test_audio_loader.py -v`, and run `python -m pytest` to confirm existing loader suites remain passing.
+- [x] T012 Update `README.md` and `specs/004-audio-document-ingestion/quickstart.md` with supported formats, Faster-Whisper configuration, metadata, and the offline pytest command.
+- [x] T013 Export public audio configuration and loader APIs from `src/loaders/__init__.py` without removing existing text/PDF/URL exports.
+- [ ] T014 Run `python -m pip install -e ".[test]"`, run `python -m pytest tests/test_audio_loader.py -v`, and run `python -m pytest` to confirm existing loader suites remain passing. Note: editable installation is currently blocked on Python 3.15.2 while resolving Faster-Whisper's `av` dependency because `av` fails to compile; mocked tests and full pytest suite pass.
 
 ## Dependencies and Execution Order
 
@@ -147,6 +147,7 @@ T005 begins after T004; T006 follows T005.
 ## Notes
 
 - Every task follows the required checkbox, sequential ID, optional parallel/story label, and exact file path format.
+- T014 is the only incomplete task: real Faster-Whisper installation is blocked in the current Python 3.15.2 environment by an incompatible `av` build; mocked unit tests remain valid and pass.
 - Test tasks mock Faster-Whisper and must not call live models or external APIs.
 - Implementing tasks cite `Audio Configuration.model_name/device/compute_type/language/beam_size`, `Audio Source.path/filename/file_type/file_size/load outcome`, and `Transcribed Audio Document.page_content/metadata.*` from `data-model.md`.
 - Existing text, PDF, URL, and main orchestration implementations are out of scope unless T013 export compatibility requires an additive change.
