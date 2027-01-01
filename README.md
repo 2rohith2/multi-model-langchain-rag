@@ -8,7 +8,7 @@ The extracted content is converted into LangChain Documents, processed into chun
 
 ## 🚧 Development Approach
 
-This project follows _Spec-Driven Development (SDD)_ using GitHub Spec Kit and GitHub Copilot.
+This project follows **Spec-Driven Development (SDD)** using GitHub Spec Kit and GitHub Copilot.
 
 Features are developed through a structured workflow:
 
@@ -244,35 +244,49 @@ Video processing is handled separately because there is no single general-purpos
 
 ## 🔄 RAG Architecture
 
-```text
-                  DATA SOURCES
-                       |
-          +------------+----------------+----------------+
-          |            |                |                |
-         TXT          PDF              WEB           Audio/Video
-          |            |                |                |
-       TextLoader  PyMuPDFLoader  WebBaseLoader     Audio Loader
-          |            |                |         Video Processing
-          |            |                |                |
-          +------------+----------------+----------------+
-                       |
-                LangChain Documents
-                       |
-                 Text Splitter
-                       |
-                Embedding Model
-                       |
-                Vector Database
-                       |
-                    Retriever
-                       |
-                   User Query
-                       |
-                Retrieved Context
-                       |
-                      LLM
-                       |
-                  Final Answer
+```mermaid
+
+flowchart TD
+    A["DATA SOURCES"]
+
+    A --> TXT["TXT Files"]
+    A --> PDF["PDF Files"]
+    A --> WEB["Web Pages"]
+    A --> AV["Audio / Video"]
+
+    TXT --> TL["TextLoader"]
+    PDF --> PL["PyMuPDFLoader"]
+    WEB --> WL["WebBaseLoader"]
+    AV --> AL["Audio Loader / Video Processing"]
+
+    TL --> DOC["LangChain Documents"]
+    PL --> DOC
+    WL --> DOC
+    AL --> DOC
+
+    DOC --> SPLIT["Text Splitter"]
+    SPLIT --> EMB["Embedding Model"]
+    EMB --> VDB[("Vector Database")]
+
+    VDB --> RET["Retriever"]
+
+    QUERY["User Query"] --> RET
+    RET --> CTX["Retrieved Context"]
+    CTX --> LLM["Large Language Model (LLM)"]
+    LLM --> ANSWER["Final Answer"]
+
+    classDef source fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef loader fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef process fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef storage fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef output fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+
+    class A,TXT,PDF,WEB,AV source
+    class TL,PL,WL,AL loader
+    class DOC,SPLIT,EMB,RET,QUERY,CTX process
+    class VDB storage
+    class LLM,ANSWER output
+
 ```
 
 ## 🧠 Key LangChain Concepts
