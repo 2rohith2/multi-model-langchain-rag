@@ -234,6 +234,12 @@ Place PDF files directly in `data/pdf/`. The reusable `load_pdf_files` function 
 
 Nested folders and non-PDF files are ignored. Validate with `python -m pytest test/loaders/test_pdf_loader.py -v`.
 
+### URL Files
+
+Place one HTTP(S) address per line in `data/web/urls.txt`. The reusable `load_url_documents` function from `loaders.url_loader` reads only that UTF-8 file, loads each address with LangChain Community `WebBaseLoader`, and preserves the loader's source metadata. Blank lines are ignored missing, malformed, empty, and unreachable inputs are reported without silently succeeding.
+
+Unit tests are mock-only and run with `python -m pytest tests/loaders/test_url_loader.py -v`.
+
 ### Video Processing
 
 Video files require custom processing to extract meaningful content.
@@ -313,7 +319,7 @@ flowchart TD
 
 - [x] Text file loading using TextLoader
 - [x] PDF loading using PyMuPDFLoader
-- [ ] Website content loading using WebBaseLoader
+- [x] Website content loading using WebBaseLoader
 - [ ] Audio file loading using UnstructuredAudioLoader
 - [ ] Video processing using FFmpeg and OpenCV
 

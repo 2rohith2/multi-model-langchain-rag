@@ -12,6 +12,7 @@ dependencies = [
     "langchain-community",
     "langchain-core",
     "pymupdf",
+    "beautifulsoup4"
 ]
 
 [project.optional-dependencies]
