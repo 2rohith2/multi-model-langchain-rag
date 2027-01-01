@@ -27,7 +27,7 @@ Feature specifications and implementation plans are maintained in the specs/ dir
 - **Text Ingestion:** Load `.txt` files using `TextLoader`.
 - **PDF Ingestion:** Extract PDF content using `PyMuPDFLoader`.
 - **Web Ingestion:** Extract content from URL using `WebBaseLoader`
-- **Audio Ingestion:** Extract audio content using `UnstructuredAudioLoader`.
+- **Audio Ingestion:** Transcribe audio locally using `Faster-Whisper`.
 - **Video Processing:** Extract audio and video frames using custom processing.
 - **Document Loading:** Use LangChain Community document loaders.
 - **Document Splitting:** Split large documents into smaller chunks.
@@ -39,19 +39,22 @@ Feature specifications and implementation plans are maintained in the specs/ dir
 
 ## 🛠️ Tech Stack
 
-| Technology               | Purpose                            |
-| ------------------------ | ---------------------------------- |
-| Python                   | Programming language               |
-| LangChain Community      | Document loaders and integrations  |
-| LangChain Core           | Document abstractions              |
-| PyMuPDF                  | PDF processing and text extraction |
-| Unstructured             | Audio and document processing      |
-| FFmpeg                   | Audio/video extraction             |
-| OpenCV                   | Video frame extraction             |
-| LangChain Text Splitters | Document chunking                  |
-| Embedding Models         | Vector generation                  |
-| Vector Database          | Vector storage and retrieval       |
-| LLMs                     | Answer generation                  |
+| Technology               | Purpose                             |
+| ------------------------ | ----------------------------------- |
+| Python                   | Programming language                |
+| uv                       | uv Python and dependency management |
+| Faster-Whisper           | Local audio transcription           |
+| PyAV                     | Audio decoding                      |
+| BeautifulSoup4           | HTML parsing                        |
+| LangChain Community      | Document loaders and integrations   |
+| LangChain Core           | Document abstractions               |
+| PyMuPDF                  | PDF processing and text extraction  |
+| FFmpeg                   | Audio/video extraction              |
+| OpenCV                   | Video frame extraction              |
+| LangChain Text Splitters | Document chunking                   |
+| Embedding Models         | Vector generation                   |
+| Vector Database          | Vector storage and retrieval        |
+| LLMs                     | Answer generation                   |
 
 ## 📂 Project Structure
 
@@ -154,18 +157,24 @@ multi-model-langchain-rag/
 │
 ├── tests/
 │   ├── loaders/
-│   │   └── test_text_loader.py
+│   │   ├── test_text_loader.py
+│   │   ├── test_pdf_loader.py
+│   │   ├── test_web_loader.py
+│   │   └── test_audio_loader.py
 │   ├── processing/
 │   ├── embeddings/
 │   ├── vectorstores/
 │   ├── retrieval/
 │   └── chains/
 │
-├── requirements.txt
-├── pyproject.toml
-├── .env.example
-├── .gitignore
-└── README.md
+├── .python-version       # Python version (3.12)
+├── pyproject.toml        # Project configuration and dependencies
+├── requirements.txt      # Dependency list
+├── .env                  # Environment variables (not committed)
+├── .gitignore            # Git ignore rules
+├── README.md             # Project documentation
+└── mrag-env/             # Python virtual environment (not committed)
+
 ```
 
 ## 📦 Installation
@@ -181,10 +190,12 @@ cd multi-model-langchain-rag
 ### 2. Create a virtual environment
 
 ```bash
-python -m venv mrag-env
+uv python install 3.12
+uv python pin 3.12
+uv venv --python 3.12 mrag-env
 ```
 
-Activate the environment:
+### 3. Activate the environment:
 
 **Windows**
 
@@ -198,7 +209,7 @@ mrag-env\Scripts\activate
 source mrag-env/bin/activate
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 Create a `requirements.txt` file:
 
@@ -207,7 +218,9 @@ langchain-community
 langchain-core
 langchain-text-splitters
 pymupdf
-unstructured
+beautifulsoup4
+faster-whisper==1.2.1
+av==18.1.1
 ffmpeg-python
 opencv-python
 ```
@@ -215,7 +228,25 @@ opencv-python
 Install:
 
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt
+```
+
+### 5. To run
+
+```bash
+python src/main.py
+```
+
+**OR**
+
+```bash
+uv run --active python -m src.main
+```
+
+### 5. Deactivate
+
+```bash
+deactivate
 ```
 
 Additional system dependencies may be required for Unstructured audio processing and FFmpeg.
@@ -239,6 +270,14 @@ Nested folders and non-PDF files are ignored. Validate with `python -m pytest te
 Place one HTTP(S) address per line in `data/web/urls.txt`. The reusable `load_url_documents` function from `loaders.url_loader` reads only that UTF-8 file, loads each address with LangChain Community `WebBaseLoader`, and preserves the loader's source metadata. Blank lines are ignored missing, malformed, empty, and unreachable inputs are reported without silently succeeding.
 
 Unit tests are mock-only and run with `python -m pytest tests/loaders/test_url_loader.py -v`.
+
+### Audio Files
+
+Place WAV, MP3, M4A, FLAC, or OGG files in `data/audio/`. `load_audio_file` transcribes one
+supported file, and `load_audio_files` processes direct-child audio files as a batch. Faster-Whisper
+runs locally with configurable model, device, compute type, language, and beam size. Successful
+documents preserve source, filename, format, byte size, model, resolved language, and source type.
+Unit tests mock Faster-Whisper and run with `python -m pytest tests/test_audio_loader.py -v`.
 
 ### Video Processing
 
@@ -320,7 +359,7 @@ flowchart TD
 - [x] Text file loading using TextLoader
 - [x] PDF loading using PyMuPDFLoader
 - [x] Website content loading using WebBaseLoader
-- [ ] Audio file loading using UnstructuredAudioLoader
+- [x] Audio file loading using Faster-Whisper
 - [ ] Video processing using FFmpeg and OpenCV
 
 ### Document Processing

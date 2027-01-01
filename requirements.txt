@@ -1,3 +1,6 @@
+# Required Python version: 3.12
+# Install Python: uv python install 3.12
+
 # LangChain
 langchain-community
 langchain-core
@@ -10,6 +13,8 @@ pymupdf
 beautifulsoup4
 
 # Audio processing
+faster-whisper==1.2.1
+av==18.1.1
 unstructured
 ffmpeg-python
 
@@ -18,3 +23,6 @@ opencv-python
 
 # Spec-Driven Development
 specify-cli
+
+# Testing
+pytest>=7

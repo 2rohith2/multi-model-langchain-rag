@@ -8,6 +8,7 @@ from src.main import main
 
 
 class MainTests(unittest.TestCase):
+    @patch("src.main.load_audio_files", return_value=[])
     @patch("src.main.load_url_documents", return_value=[])
     @patch("src.main.load_pdf_files", return_value=[])
     @patch("src.main.load_text_files", return_value=[])
@@ -16,6 +17,7 @@ class MainTests(unittest.TestCase):
         load_text_files,
         load_pdf_files,
         load_url_documents,
+        load_audio_files,
     ):
         source = "data/text/example.txt"
         content = "x" * 250
@@ -37,11 +39,13 @@ class MainTests(unittest.TestCase):
         load_text_files.assert_called_once_with(Path("data/text"))
         load_pdf_files.assert_called_once_with(Path("data/pdf"))
         load_url_documents.assert_called_once_with(Path("data/web/urls.txt"))
+        load_audio_files.assert_called_once_with(Path("data/audio"))
 
         self.assertIn("Loaded 1", output)
         self.assertIn(source, output)
         self.assertNotIn(content, output)
 
+    @patch("src.main.load_audio_files", return_value=[])
     @patch("src.main.load_url_documents", return_value=[])
     @patch("src.main.load_pdf_files", return_value=[])
     @patch("src.main.load_text_files", return_value=[])
@@ -50,6 +54,7 @@ class MainTests(unittest.TestCase):
         load_text_files,
         load_pdf_files,
         load_url_documents,
+        load_audio_files,
     ):
         with self.assertLogs("src.main", level="INFO") as captured:
             result = main()
@@ -61,9 +66,11 @@ class MainTests(unittest.TestCase):
         load_text_files.assert_called_once_with(Path("data/text"))
         load_pdf_files.assert_called_once_with(Path("data/pdf"))
         load_url_documents.assert_called_once_with(Path("data/web/urls.txt"))
+        load_audio_files.assert_called_once_with(Path("data/audio"))
 
         self.assertIn("No text documents found", output)
 
+    @patch("src.main.load_audio_files", return_value=[])
     @patch("src.main.load_url_documents", return_value=[])
     @patch("src.main.load_pdf_files", return_value=[])
     @patch(
@@ -75,6 +82,7 @@ class MainTests(unittest.TestCase):
         load_text_files,
         load_pdf_files,
         load_url_documents,
+        load_audio_files,
     ):
         with self.assertLogs("src.main", level="ERROR") as captured:
             result = main()

@@ -1,14 +1,16 @@
 import logging
 from pathlib import Path
 
-from loaders import load_text_files
+from loaders.audio_loader import load_audio_files
 from loaders.pdf_loader import load_pdf_files
+from loaders.text_loader import load_text_files
 from loaders.url_loader import load_url_documents
 
 logger = logging.getLogger(__name__)
 TEXT_DIRECTORY = Path("data/text")
 PDF_DIRECTORY = Path("data/pdf")
 WEB_DIRECTORY = Path("data/web/urls.txt")
+AUDIO_DIRECTORY = Path("data/audio")
 
 
 def main() -> int:
@@ -19,6 +21,7 @@ def main() -> int:
         documents = load_text_files(TEXT_DIRECTORY)
         documents.extend(load_pdf_files(PDF_DIRECTORY))
         documents.extend(load_url_documents(WEB_DIRECTORY))
+        documents.extend(load_audio_files(AUDIO_DIRECTORY))
     except Exception:
         logger.exception("Text ingestion failed for %s", TEXT_DIRECTORY)
         return 1
@@ -31,6 +34,7 @@ def main() -> int:
     for document in documents:
         source = document.metadata.get("source", "<unknown>")
         logger.info("Source: %s", source)
+        logger.info("Content: %s", document.page_content[:200])
 
     return 0
 
