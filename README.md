@@ -42,6 +42,9 @@ The extracted content is converted into LangChain Documents, processed into chun
 ```text
 multi-model-langchain-rag/
 │
+├── .github/
+│   └── (GitHub Copilot instructions and prompts)
+│
 ├── .specify/
 │   ├── memory/
 │   │   └── constitution.md
@@ -108,28 +111,42 @@ multi-model-langchain-rag/
 │   └── video/
 │       └── sample.mp4
 │
-├── loaders/
-│   ├── text_loader.py
-│   ├── pdf_loader.py
-│   ├── audio_loader.py
-│   └── video_loader.py
+├── src/
+│   ├── main.py
+│   │
+│   ├── loaders/
+│   │   ├── text_loader.py
+│   │   ├── pdf_loader.py
+│   │   ├── audio_loader.py
+│   │   └── video_loader.py
+│   │
+│   ├── processing/
+│   │   ├── document_splitter.py
+│   │   └── video_processor.py
+│   │
+│   ├── embeddings/
+│   │   └── embedding_model.py
+│   │
+│   ├── vectorstore/
+│   │   └── vector_database.py
+│   │
+│   ├── retrieval/
+│   │   └── retriever.py
+│   │
+│   └── chains/
+│       └── rag_pipeline.py
 │
-├── processing/
-│   ├── document_splitter.py
-│   └── video_processor.py
+├── tests/
+│   ├── ingestion/
+│   │   └── test_text_loader.py
+│   ├── processing/
+│   ├── embeddings/
+│   ├── vectorstores/
+│   ├── retrieval/
+│   └── chains/
 │
-├── embeddings/
-│   └── embedding_model.py
-│
-├── vectorstore/
-│   └── vector_database.py
-│
-├── rag/
-│   ├── retriever.py
-│   └── rag_pipeline.py
-│
-├── main.py
 ├── requirements.txt
+├── pyproject.toml
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -189,6 +206,12 @@ Additional system dependencies may be required for Unstructured audio processing
 
 ## 📄 Supported Document Loaders
 
+### Text Files
+
+Place `.txt` files directly in `data/text/`. The reusable `load_text_files` function from `ingestion.loaders.text_loader` (source: `src/ingestion/loaders/text_loader.py`) reads them as strict UTF-8 using LangChain Community `TextLoader` and returns LangChain `Document` objects with `metadata["source"]` identifying each original file. Nested folders and non-TXT files are not ingested. Run tests with `python -m pytest` or `python -m unittest discover -s tests/ingestion -v`.
+
+Run the application from the repository root with `python -m src.main`; it logs the document count, source paths, and previews up to 200 characters for each document.
+
 ### Video Processing
 
 Video files require custom processing to extract meaningful content.
@@ -208,14 +231,14 @@ Video processing is handled separately because there is no single general-purpos
 ```text
                   DATA SOURCES
                        |
-          +------------+-----------------+----------------+
-          |            |                 |                |
-         TXT          PDF            Audio/Video         WEB
-          |            |                 |                |
-       TextLoader  PyMuPDFLoader    Audio Loader     WebBaseLoader
-          |            |          Video Processing        |
-          |            |                 |                |
-          +------------+--------------+-------------------+
+          +------------+----------------+----------------+
+          |            |                |                |
+         TXT          PDF              WEB           Audio/Video
+          |            |                |                |
+       TextLoader  PyMuPDFLoader  WebBaseLoader     Audio Loader
+          |            |                |         Video Processing
+          |            |                |                |
+          +------------+----------------+----------------+
                        |
                 LangChain Documents
                        |
