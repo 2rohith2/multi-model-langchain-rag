@@ -22,15 +22,6 @@ This approach promotes architectural consistency, clear requirements, modular co
 
 Feature specifications and implementation plans are maintained in the specs/ directory, while Spec Kit configuration and workflow resources are maintained in .specify/.
 
-## ✨ Technology Stack
-
-- Python
-- LangChain Core
-- LangChain Community
-- GitHub Spec Kit
-- GitHub Copilot
-- Pytest
-
 ## 🚀 Features
 
 - **Text Ingestion:** Load `.txt` files using `TextLoader`.
