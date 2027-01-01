@@ -137,7 +137,7 @@ multi-model-langchain-rag/
 │       └── rag_pipeline.py
 │
 ├── tests/
-│   ├── ingestion/
+│   ├── loaders/
 │   │   └── test_text_loader.py
 │   ├── processing/
 │   ├── embeddings/
@@ -157,7 +157,7 @@ multi-model-langchain-rag/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/multi-model-langchain-rag.git
+git clone https://github.com/2rohith2/multi-model-langchain-rag.git
 
 cd multi-model-langchain-rag
 ```
@@ -275,7 +275,7 @@ Video processing is handled separately because there is no single general-purpos
 
 ### Data Ingestion
 
-- [ ] Text file loading using TextLoader
+- [x] Text file loading using TextLoader
 - [ ] PDF loading using PyMuPDFLoader
 - [ ] Website content loading using WebBaseLoader
 - [ ] Audio file loading using UnstructuredAudioLoader
