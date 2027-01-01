@@ -1,10 +1,35 @@
 # Multi-Model LangChain RAG
 
-A multi-modal Retrieval-Augmented Generation (RAG) project built using LangChain Community integrations.
+A multi-modal Retrieval-Augmented Generation (RAG) project built using Python, LangChain Core, and LangChain Community integrations.
 
 This project explores how to ingest, process, and retrieve information from multiple file formats, including text, PDF, Web, audio, and video, using LangChain document loaders.
 
 The extracted content is converted into LangChain Documents, processed into chunks, embedded into vector representations, and stored in a vector database for semantic search and Retrieval-Augmented Generation.
+
+## 🚧 Development Approach
+
+This project follows _Spec-Driven Development (SDD)_ using GitHub Spec Kit and GitHub Copilot.
+
+Features are developed through a structured workflow:
+
+- Constitution – Establish project principles, coding standards, and architectural guidelines.
+- Specify – Define feature requirements and expected behavior.
+- Plan – Design the technical implementation and architecture.
+- Tasks – Break implementation into smaller, actionable tasks.
+- Implement – Use GitHub Copilot to implement features based on the specifications and tasks.
+
+This approach promotes architectural consistency, clear requirements, modular code, and testable implementations.
+
+Feature specifications and implementation plans are maintained in the specs/ directory, while Spec Kit configuration and workflow resources are maintained in .specify/.
+
+## ✨ Technology Stack
+
+- Python
+- LangChain Core
+- LangChain Community
+- GitHub Spec Kit
+- GitHub Copilot
+- Pytest
 
 ## 🚀 Features
 
