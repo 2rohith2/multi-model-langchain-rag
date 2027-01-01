@@ -208,7 +208,7 @@ Additional system dependencies may be required for Unstructured audio processing
 
 ### Text Files
 
-Place `.txt` files directly in `data/text/`. The reusable `load_text_files` function from `ingestion.loaders.text_loader` (source: `src/ingestion/loaders/text_loader.py`) reads them as strict UTF-8 using LangChain Community `TextLoader` and returns LangChain `Document` objects with `metadata["source"]` identifying each original file. Nested folders and non-TXT files are not ingested. Run tests with `python -m pytest` or `python -m unittest discover -s tests/ingestion -v`.
+Place `.txt` files directly in `data/text/`. The reusable `load_text_files` function from `loaders.text_loader` (source: `src/loaders/text_loader.py`) reads them as strict UTF-8 using LangChain Community `TextLoader` and returns LangChain `Document` objects with `metadata["source"]` identifying each original file. Nested folders and non-TXT files are not ingested. Run tests with `python -m pytest` or `python -m unittest discover -s tests/ingestion -v`.
 
 Run the application from the repository root with `python -m src.main`; it logs the document count, source paths, and previews up to 200 characters for each document.
 
