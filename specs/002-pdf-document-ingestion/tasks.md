@@ -18,7 +18,7 @@
 
 **Purpose**: Make the `src/loaders` package installable and configure the requested pytest directory.
 
-- [ ] T001 Update `pyproject.toml` to declare `pymupdf` as a runtime dependency, include `loaders*` in setuptools package discovery without removing `ingestion*`, and configure pytest to search both `test/` and `tests/`.
+- [x] T001 Update `pyproject.toml` to declare `pymupdf` as a runtime dependency, include `loaders*` in setuptools package discovery without removing `ingestion*`, and configure pytest to search both `test/` and `tests/`.
 
 ---
 
@@ -38,12 +38,12 @@ No separate foundational tasks are required; T001 establishes the package and te
 
 ### Tests and Documentation
 
-- [ ] T002 [P] [US1] Add pytest cases using locally generated multi-page PDF fixtures for combined multi-file results, page text, source/page metadata, case-insensitive `.pdf` matching, deterministic order, and exclusion of non-PDF/nested files in `test/loaders/test_pdf_loader.py`.
-- [ ] T003 [P] [US1] Document the PDF loader's input folder, page-level results and metadata, and test command in `README.md`.
+- [x] T002 [P] [US1] Add pytest cases using locally generated multi-page PDF fixtures for combined multi-file results, page text, source/page metadata, case-insensitive `.pdf` matching, deterministic order, and exclusion of non-PDF/nested files in `test/loaders/test_pdf_loader.py`.
+- [x] T003 [P] [US1] Document the PDF loader's input folder, page-level results and metadata, and test command in `README.md`.
 
 ### Implementation
 
-- [ ] T004 [US1] Implement `load_pdf_files(directory: Path = Path("data/pdf")) -> list[Document]` in `src/loaders/pdf_loader.py` using `Path` discovery and `PyMuPDFLoader` page mode; follow `data-model.md` definitions for `PDF Source.path`, `PDF Page Document.page_content`, `PDF Page Document.metadata.source`, and `PDF Page Document.metadata.page` without rewriting the source path or zero-based page index.
+- [x] T004 [US1] Implement `load_pdf_files(directory: Path = Path("data/pdf")) -> list[Document]` in `src/loaders/pdf_loader.py` using `Path` discovery and `PyMuPDFLoader` page mode; follow `data-model.md` definitions for `PDF Source.path`, `PDF Page Document.page_content`, `PDF Page Document.metadata.source`, and `PDF Page Document.metadata.page` without rewriting the source path or zero-based page index.
 
 **Checkpoint**: User Story 1 is independently verifiable with valid PDFs and unrelated files.
 
@@ -57,11 +57,11 @@ No separate foundational tasks are required; T001 establishes the package and te
 
 ### Tests
 
-- [ ] T005 [US2] Add pytest cases for missing and empty directories, corrupt/empty PDF files, source-specific warnings, and continued loading of valid siblings in `test/loaders/test_pdf_loader.py`.
+- [x] T005 [US2] Add pytest cases for missing and empty directories, corrupt/empty PDF files, source-specific warnings, and continued loading of valid siblings in `test/loaders/test_pdf_loader.py`.
 
 ### Implementation
 
-- [ ] T006 [US2] Extend `load_pdf_files` in `src/loaders/pdf_loader.py` to raise `FileNotFoundError` for a missing directory, reject a non-directory path, return an empty list when there are no PDF candidates, and catch/log expected open or parse errors around each PDF's `load()` call before continuing; implement `PDF Source.load outcome` and preserve `PDF Source.page count` behavior as defined in `data-model.md`.
+- [x] T006 [US2] Extend `load_pdf_files` in `src/loaders/pdf_loader.py` to raise `FileNotFoundError` for a missing directory, reject a non-directory path, return an empty list when there are no PDF candidates, and catch/log expected open or parse errors around each PDF's `load()` call before continuing; implement `PDF Source.load outcome` and preserve `PDF Source.page count` behavior as defined in `data-model.md`.
 
 **Checkpoint**: User Stories 1 and 2 pass their focused pytest cases without changing `src/loaders/text_loader.py`.
 
@@ -71,7 +71,7 @@ No separate foundational tasks are required; T001 establishes the package and te
 
 **Purpose**: Verify package installation, complete test discovery, and the documented workflow.
 
-- [ ] T007 Install the project with `python -m pip install -e ".[test]"`, run `python -m pytest`, and verify the PDF scenarios and expected outcomes in `specs/002-pdf-document-ingestion/quickstart.md`.
+- [x] T007 Install the project with `python -m pip install -e ".[test]"`, run `python -m pytest`, and verify the PDF scenarios and expected outcomes in `specs/002-pdf-document-ingestion/quickstart.md`.
 
 ## Dependencies and Execution Order
 
