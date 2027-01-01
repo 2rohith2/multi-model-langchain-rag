@@ -38,6 +38,7 @@ def load_url_documents(url_file: Path = Path("data/web/urls.txt")) -> list[Docum
         try:
             loaded_documents = WebBaseLoader(
                 web_paths=[url],
+                bs_get_text_kwargs={"separator": " ", "strip": True},
                 continue_on_failure=False,
                 raise_for_status=True,
                 show_progress=False,
